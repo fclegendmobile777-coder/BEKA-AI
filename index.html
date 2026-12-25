@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>BEKA AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080d19;
+  color: white;
+}
+
+.app {
+  max-width: 850px;
+  height: 100dvh;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #202b40;
+  background: #0d1525;
+}
+
+.logo {
+  width: 43px;
+  height: 43px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#087cff,#00d5ff);
+  font-size: 22px;
+  font-weight: bold;
+}
+
+header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+header p {
+  margin: 4px 0 0;
+  color: #8da7c7;
+  font-size: 12px;
+}
+
+main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px 16px;
+}
+
+.welcome {
+  text-align: center;
+  margin: 55px 0 35px;
+}
+
+.welcome .big {
+  font-size: 55px;
+}
+
+.welcome h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  color: #91a4bd;
+  line-height: 1.6;
+}
+
+.message {
+  padding: 13px 16px;
+  border-radius: 17px;
+  margin: 15px 0;
+  max-width: 85%;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.user {
+  background: #1265c9;
+  margin-left: auto;
+}
+
+.bot {
+  background: #172337;
+  border: 1px solid #263750;
+}
+
+.composer {
+  padding: 14px;
+  background: #0d1525;
+  border-top: 1px solid #263750;
+  display: flex;
+  gap: 9px;
+}
+
+textarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  border: 1px solid #30425c;
+  border-radius: 15px;
+  padding: 13px;
+  color: white;
+  background: #172337;
+  font-size: 15px;
+  outline: none;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 0 18px;
+  color: white;
+  background: #087cff;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: .7;
+}
+
+footer {
+  text-align: center;
+  color: #70839d;
+  font-size: 11px;
+  padding: 8px;
+  background: #0d1525;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="logo">B</div>
+  <div>
+    <h2>BEKA AI</h2>
+    <p>Your intelligent assistant</p>
+  </div>
+</header>
+
+<main id="chat">
+  <div class="welcome" id="welcome">
+    <div class="big">🤖</div>
+    <h1>Привет! Я BEKA AI</h1>
+    <p>Твой умный помощник.<br>
+    Задавай вопросы и изучай новое!</p>
+  </div>
+</main>
+
+<div class="composer">
+  <textarea id="input" rows="1"
+    placeholder="Напиши сообщение..."></textarea>
+  <button onclick="sendMessage()">➤</button>
+</div>
+
+<footer>
+  BEKA AI · Your AI assistant
+</footer>
+
+</div>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("input");
+  const chat = document.getElementById("chat");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  document.getElementById("welcome")?.remove();
+
+  const user = document.createElement("div");
+  user.className = "message user";
+  user.textContent = text;
+  chat.appendChild(user);
+
+  input.value = "";
+
+  const bot = document.createElement("div");
+  bot.className = "message bot";
+  bot.textContent =
+    "Привет! Я BEKA AI. Интерфейс работает! " +
+    "Подключение настоящего ИИ будет следующим этапом.";
+  chat.appendChild(bot);
+
+  chat.scrollTop = chat.scrollHeight;
+}
+
+document.getElementById("input").addEventListener(
+  "keydown", function(event) {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      sendMessage();
+    }
+  }
+);
+</script>
+
+</body>
+</html>
